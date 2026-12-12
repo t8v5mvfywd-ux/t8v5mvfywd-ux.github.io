@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<title>Mystery Box · Free toddler listening game · BloxABC</title>
+<meta name="description" content="A free guess-the-animal game for toddlers: shake the mystery box, hear the sound, see the shadow and tap what is inside, with Bibo, Bobi and Coco. Works on phone, tablet and PC, no sign-up, no ads.">
+<meta name="theme-color" content="#4e7cf6">
+<link rel="canonical" href="https://t8v5mvfywd-ux.github.io/games/mystery-box.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mystery Box · BloxABC">
+<meta property="og:description" content="Shake the box, listen, look at the shadow and guess. The game version of our Mystery Box videos.">
+<meta property="og:image" content="https://t8v5mvfywd-ux.github.io/assets/img/og-image.jpg">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/Fredoka.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/game.css">
+<!-- No ad code on this page: it is a game for young children. -->
+</head>
+<body class="game-body">
+
+<header class="game-topbar">
+  <a class="brand" href="../index.html" aria-label="Back to BloxABC home">
+    <span class="brand-mark" aria-hidden="true">B</span>
+    <span class="brand-text">
+      <span class="brand-name">BloxABC</span>
+      <span class="brand-sub">Mystery Box</span>
+    </span>
+  </a>
+  <div class="game-tools">
+    <button class="tool-btn" id="soundBtn" type="button" aria-pressed="true">🔊 Sound on</button>
+    <button class="tool-btn" id="resetBtn" type="button">↺ Play again</button>
+  </div>
+</header>
+
+<main class="game">
+  <div class="game-head">
+    <h1>Mystery Box</h1>
+    <p>Shake the box, listen, look at the shadow, then tap what's inside.</p>
+    <p class="kr">상자를 눌러 흔들고, 소리와 그림자를 보고 상자 속 친구를 골라 보세요.</p>
+    <div class="progress" aria-hidden="true">
+      <span class="count"><span id="found">0</span> / 6</span>
+      <span class="dots" id="dots"></span>
+    </div>
+  </div>
+
+  <div class="meadow">
+    <div class="chorus" aria-hidden="true">
+      <!-- Bibo -->
+      <svg class="actor" data-actor="Bibo" viewBox="0 0 120 120">
+        <rect x="30" y="80" width="60" height="30" rx="9" fill="#FFC93C"/>
+        <rect x="18" y="86" width="14" height="18" rx="6" fill="#F5BE8E"/>
+        <rect x="88" y="86" width="14" height="18" rx="6" fill="#F5BE8E"/>
+        <rect x="46" y="104" width="12" height="12" rx="3" fill="#4E7CF6"/>
+        <rect x="64" y="104" width="12" height="12" rx="3" fill="#4E7CF6"/>
+        <rect x="28" y="30" width="64" height="56" rx="14" fill="#F8C79B"/>
+        <rect x="28" y="30" width="10" height="30" rx="4" fill="#6B4A2F"/>
+        <rect x="82" y="30" width="10" height="30" rx="4" fill="#6B4A2F"/>
+        <circle cx="47" cy="58" r="4.5" fill="#1F2438"/>
+        <circle cx="73" cy="58" r="4.5" fill="#1F2438"/>
+        <path d="M52 71 q8 7 16 0" stroke="#1F2438" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+        <circle cx="38" cy="68" r="4" fill="#FF9EBC" opacity=".7"/>
+        <circle cx="82" cy="68" r="4" fill="#FF9EBC" opacity=".7"/>
+        <rect x="24" y="16" width="72" height="20" rx="8" fill="#FF5A5A"/>
+        <rect x="58" y="30" width="48" height="10" rx="5" fill="#FF5A5A"/>
+        <rect x="24" y="16" width="72" height="7" rx="4" fill="#FF7C7C"/>
+      </svg>
+      <!-- Bobi -->
+      <svg class="actor" data-actor="Bobi" viewBox="0 0 120 120">
+        <path d="M32 110 q28 -22 56 0 z" fill="#35BFA0"/>
+        <rect x="46" y="80" width="28" height="24" rx="7" fill="#35BFA0"/>
+        <rect x="22" y="86" width="14" height="18" rx="6" fill="#FBD3B8"/>
+        <rect x="84" y="86" width="14" height="18" rx="6" fill="#FBD3B8"/>
+        <rect x="28" y="30" width="64" height="56" rx="14" fill="#FBD3B8"/>
+        <path d="M30 40 q6 -16 30 -16 t30 16 v10 h-60 z" fill="#7B4B2A"/>
+        <rect x="24" y="34" width="12" height="26" rx="5" fill="#7B4B2A"/>
+        <rect x="84" y="34" width="12" height="26" rx="5" fill="#7B4B2A"/>
+        <path d="M44 12 l16 10 -16 10 z" fill="#5BD6B4"/>
+        <path d="M76 12 l-16 10 16 10 z" fill="#5BD6B4"/>
+        <circle cx="60" cy="22" r="5" fill="#2FA98D"/>
+        <circle cx="47" cy="58" r="4.5" fill="#1F2438"/>
+        <circle cx="73" cy="58" r="4.5" fill="#1F2438"/>
+        <path d="M53 70 q7 6 14 0" stroke="#1F2438" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+        <circle cx="38" cy="67" r="4.2" fill="#FF9EBC" opacity=".75"/>
+        <circle cx="82" cy="67" r="4.2" fill="#FF9EBC" opacity=".75"/>
+      </svg>
+      <!-- Coco -->
+      <svg class="actor" data-actor="Coco" viewBox="0 0 120 120">
+        <rect x="30" y="82" width="60" height="30" rx="9" fill="#9B7BF0"/>
+        <rect x="44" y="106" width="12" height="11" rx="3" fill="#E8B071"/>
+        <rect x="64" y="106" width="12" height="11" rx="3" fill="#E8B071"/>
+        <rect x="52" y="78" width="16" height="10" rx="4" fill="#FF6B6B"/>
+        <rect x="26" y="26" width="68" height="58" rx="16" fill="#E8B071"/>
+        <rect x="16" y="30" width="14" height="34" rx="7" fill="#C98B4B"/>
+        <rect x="90" y="30" width="14" height="34" rx="7" fill="#C98B4B"/>
+        <rect x="42" y="58" width="36" height="24" rx="10" fill="#FFF3E2"/>
+        <ellipse cx="60" cy="64" rx="7" ry="5" fill="#3C2A1E"/>
+        <path d="M60 69 v5 M60 74 q-6 6 -11 0 M60 74 q6 6 11 0" stroke="#3C2A1E" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <circle cx="45" cy="46" r="4.5" fill="#1F2438"/>
+        <circle cx="75" cy="46" r="4.5" fill="#1F2438"/>
+        <circle cx="45" cy="45" r="1.6" fill="#fff"/>
+        <circle cx="75" cy="45" r="1.6" fill="#fff"/>
+      </svg>
+    </div>
+
+    <div class="bubble-line">
+      <div class="bubble" id="bubble" aria-live="polite" aria-atomic="true"></div>
+    </div>
+
+    <div class="mb-stage">
+      <button class="mb-box" id="mbBox" type="button" aria-label="Mystery box. Tap to shake it and listen.">
+        <span class="mb-lid" aria-hidden="true"></span>
+        <span class="mb-body" aria-hidden="true"></span>
+        <span class="mb-shadow" id="mbShadow" aria-hidden="true"></span>
+        <span class="mb-num" id="mbNum" aria-hidden="true">#1</span>
+        <span class="mb-prize" id="mbPrize" aria-hidden="true"></span>
+      </button>
+      <button class="tool-btn mb-listen" id="mbListen" type="button" hidden>👂 Listen again</button>
+      <div class="mb-choices" id="mbChoices" role="group" aria-label="What is in the box?" hidden></div>
+      <div class="game-next"><button class="btn btn-primary" id="mbNext" type="button" hidden>Next box ▶</button></div>
+    </div>
+  </div>
+
+  <noscript>
+    <p style="text-align:center;margin-top:20px;">This game needs JavaScript. 학습지를 출력하시려면 <a href="../worksheets/mystery-box.html">Mystery Box 학습지</a>를 이용해 주세요.</p>
+  </noscript>
+
+  <section class="parent-note">
+    <h2>For parents · 부모님께</h2>
+    <p>This is the game version of our <strong>Mystery Box</strong> videos. Each box has the same number as its video: Box #1 is the duck from <em>Mystery Box #1</em>, Box #2 comes with the next video, and so on. Tap the box to hear the animal sound, wait for the shadow, then tap the picture that matches. A wrong guess only wobbles; nothing is lost and no timer runs.</p>
+    <p>영상 <strong>Mystery Box</strong> 시리즈와 같은 순서로 상자가 나옵니다(상자 #1 = 영상 #1 오리). 상자를 누르면 동물 소리가 나고, 잠시 뒤 그림자가 보이면 세 그림 중 하나를 고르면 돼요. 아이가 답을 말한 뒤에 누르게 하면 말하기 연습이 됩니다. 마이크는 쓰지 않고, 이 페이지에는 광고가 없습니다.</p>
+    <p>More: <a href="../worksheets/mystery-box.html">Mystery Box shadow worksheet</a> · <a href="count-with-coco.html">Count with Coco game</a> · <a href="https://www.youtube.com/@bloxabc_kids" rel="noopener">Mystery Box videos on YouTube</a></p>
+  </section>
+</main>
+
+<div class="win" id="win" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+  <div class="win-card">
+    <div class="win-emoji" aria-hidden="true">🎁</div>
+    <h2 id="winTitle">You opened every box!</h2>
+    <div class="win-letters">🦆 🐄 🐱 🐑 🐷 🐶</div>
+    <p style="color:var(--ink-soft);margin:6px 0 0;">상자를 모두 열었어요. 다음 상자는 새 영상과 함께 와요!</p>
+    <div class="win-actions">
+      <button class="btn btn-primary" type="button" id="winAgain">Play again</button>
+      <a class="btn btn-ghost" href="../worksheets/mystery-box.html">Print the worksheet</a>
+    </div>
+  </div>
+</div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<script src="../assets/js/blox-kit.js" defer></script>
+<script src="../assets/js/mystery-box.js" defer></script>
+</body>
+</html>

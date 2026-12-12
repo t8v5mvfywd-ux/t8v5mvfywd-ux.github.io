@@ -12,7 +12,7 @@
     { letter: "C", word: "cat",    gloss: "고양이", icon: "🐱", color: "#f0b000", soft: "#fff5d9", actor: "Coco" },
     { letter: "D", word: "dog",    gloss: "강아지", icon: "🐶", color: "#9b7bf0", soft: "#f0eaff", actor: "Bibo" },
     { letter: "E", word: "egg",    gloss: "달걀",   icon: "🥚", color: "#35bfa0", soft: "#e2f8f0", actor: "Bobi" },
-    { letter: "F", word: "fish",   gloss: "물고기", icon: "🐟", color: "#f272a1", soft: "#ffe8f0", actor: "Coco" }
+    { letter: "F", word: "frog",   gloss: "개구리", icon: "🐸", color: "#f272a1", soft: "#ffe8f0", actor: "Coco" }
   ];
 
   var grid = document.getElementById("eggGrid");

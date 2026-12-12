@@ -21,12 +21,16 @@ bloxabc-site/
 ├── sitemap.xml                    # 사이트맵 (도메인 치환 필요)
 ├── games/
 │   ├── phonics-egg.html           # ★ 태블릿·폰·PC용 인터랙티브 파닉스 게임 (A~F)
-│   └── opposite-match.html        # ★ 반대말 짝짓기 게임 (5쌍)
+│   ├── opposite-match.html        # ★ 반대말 짝짓기 게임 (5쌍)
+│   ├── mystery-box.html           # ★ Mystery Box 상자 게임 (영상 Mystery Box 시리즈와 같은 순서, #box2 처럼 상자 번호로 바로 열기)
+│   └── count-with-coco.html       # ★ 숫자 세기 게임 1~5 (영상 Count with Coco 시리즈 연동)
 ├── worksheets/
 │   ├── index.html                 # 학습지 허브 + 인쇄 가이드 + FAQ
 │   ├── opposite-words.html        # 반대말 학습지 (A4 1장)
 │   ├── phonics-abc.html           # 파닉스 A·B·C 학습지 (A4 2장)
-│   └── riddles.html               # 3-Second Riddles 학습지 (A4 1장)
+│   ├── riddles.html               # 3-Second Riddles 학습지 (A4 1장)
+│   ├── mystery-box.html           # Mystery Box 그림자 잇기 학습지 (A4 1장)
+│   └── count-with-coco.html       # Count with Coco 세고 동그라미 학습지 (A4 1장)
 └── assets/
     ├── css/
     │   ├── style.css              # 공통 디자인 + @media print (A4 인쇄 레이아웃)
@@ -138,7 +142,7 @@ GitHub Pages **프로젝트 사이트**는 하위 경로(`/저장소명/`)로 �
 ## 6. 파닉스 알 게임 (`games/phonics-egg.html`)
 
 - 알 6개를 누르면 → 흔들림 → 깨짐 → **A~F 글자 블록 + 단어 + 그림(이모지) + 영어 음성**이 나옵니다.
-- 단어: **A** apple 🍎 / **B** ball ⚽ / **C** cat 🐱 / **D** dog 🐶 / **E** egg 🥚 / **F** fish 🐟 (학습지·영상과 같은 단어)
+- 단어: **A** apple 🍎 / **B** ball ⚽ / **C** cat 🐱 / **D** dog 🐶 / **E** egg 🥚 / **F** frog 🐸 (학습지·영상과 같은 단어)
 - 캐릭터 Bibo·Bobi·Coco가 단어마다 번갈아 등장해 점프하고, 말풍선에 단어가 표시됩니다.
 - 열린 알을 다시 누르면 소리가 반복됩니다(유아가 가장 좋아하는 동작). 6개를 다 찾으면 색종이 + “You found them all!” 카드.
 - **소리:** Web Speech API(`speechSynthesis`, en-US, 느린 속도) + WebAudio로 만든 작은 차임. 음성이 없는 브라우저·기기에서는 차임과 화면 표시로만 진행됩니다. 상단 `Sound` 버튼으로 언제든 음소거.

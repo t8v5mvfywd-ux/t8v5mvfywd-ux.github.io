@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<title>Count with Coco · Free toddler counting game 1–5 · BloxABC</title>
+<meta name="description" content="A free counting game for toddlers: tap apples, balls and ducks to count them out loud from 1 to 5, then tap the number block, with Bibo, Bobi and Coco. Works on phone, tablet and PC, no sign-up, no ads.">
+<meta name="theme-color" content="#4e7cf6">
+<link rel="canonical" href="https://t8v5mvfywd-ux.github.io/games/count-with-coco.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Count with Coco · BloxABC">
+<meta property="og:description" content="Tap to count from 1 to 5 out loud. The game version of our Count with Coco videos.">
+<meta property="og:image" content="https://t8v5mvfywd-ux.github.io/assets/img/og-image.jpg">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/Fredoka.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/game.css">
+<!-- No ad code on this page: it is a game for young children. -->
+</head>
+<body class="game-body">
+
+<header class="game-topbar">
+  <a class="brand" href="../index.html" aria-label="Back to BloxABC home">
+    <span class="brand-mark" aria-hidden="true">B</span>
+    <span class="brand-text">
+      <span class="brand-name">BloxABC</span>
+      <span class="brand-sub">Count with Coco</span>
+    </span>
+  </a>
+  <div class="game-tools">
+    <button class="tool-btn" id="soundBtn" type="button" aria-pressed="true">🔊 Sound on</button>
+    <button class="tool-btn" id="resetBtn" type="button">↺ Play again</button>
+  </div>
+</header>
+
+<main class="game">
+  <div class="game-head">
+    <h1>Count with Coco</h1>
+    <p>Tap each thing to count it out loud, then tap the right number block.</p>
+    <p class="kr">하나씩 눌러 소리 내어 세고, 몇 개인지 숫자 블록을 눌러 보세요.</p>
+    <div class="progress" aria-hidden="true">
+      <span class="count"><span id="found">0</span> / 5</span>
+      <span class="dots" id="dots"></span>
+    </div>
+  </div>
+
+  <div class="meadow">
+    <div class="chorus" aria-hidden="true">
+      <!-- Bibo -->
+      <svg class="actor" data-actor="Bibo" viewBox="0 0 120 120">
+        <rect x="30" y="80" width="60" height="30" rx="9" fill="#FFC93C"/>
+        <rect x="18" y="86" width="14" height="18" rx="6" fill="#F5BE8E"/>
+        <rect x="88" y="86" width="14" height="18" rx="6" fill="#F5BE8E"/>
+        <rect x="46" y="104" width="12" height="12" rx="3" fill="#4E7CF6"/>
+        <rect x="64" y="104" width="12" height="12" rx="3" fill="#4E7CF6"/>
+        <rect x="28" y="30" width="64" height="56" rx="14" fill="#F8C79B"/>
+        <rect x="28" y="30" width="10" height="30" rx="4" fill="#6B4A2F"/>
+        <rect x="82" y="30" width="10" height="30" rx="4" fill="#6B4A2F"/>
+        <circle cx="47" cy="58" r="4.5" fill="#1F2438"/>
+        <circle cx="73" cy="58" r="4.5" fill="#1F2438"/>
+        <path d="M52 71 q8 7 16 0" stroke="#1F2438" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+        <circle cx="38" cy="68" r="4" fill="#FF9EBC" opacity=".7"/>
+        <circle cx="82" cy="68" r="4" fill="#FF9EBC" opacity=".7"/>
+        <rect x="24" y="16" width="72" height="20" rx="8" fill="#FF5A5A"/>
+        <rect x="58" y="30" width="48" height="10" rx="5" fill="#FF5A5A"/>
+        <rect x="24" y="16" width="72" height="7" rx="4" fill="#FF7C7C"/>
+      </svg>
+      <!-- Bobi -->
+      <svg class="actor" data-actor="Bobi" viewBox="0 0 120 120">
+        <path d="M32 110 q28 -22 56 0 z" fill="#35BFA0"/>
+        <rect x="46" y="80" width="28" height="24" rx="7" fill="#35BFA0"/>
+        <rect x="22" y="86" width="14" height="18" rx="6" fill="#FBD3B8"/>
+        <rect x="84" y="86" width="14" height="18" rx="6" fill="#FBD3B8"/>
+        <rect x="28" y="30" width="64" height="56" rx="14" fill="#FBD3B8"/>
+        <path d="M30 40 q6 -16 30 -16 t30 16 v10 h-60 z" fill="#7B4B2A"/>
+        <rect x="24" y="34" width="12" height="26" rx="5" fill="#7B4B2A"/>
+        <rect x="84" y="34" width="12" height="26" rx="5" fill="#7B4B2A"/>
+        <path d="M44 12 l16 10 -16 10 z" fill="#5BD6B4"/>
+        <path d="M76 12 l-16 10 16 10 z" fill="#5BD6B4"/>
+        <circle cx="60" cy="22" r="5" fill="#2FA98D"/>
+        <circle cx="47" cy="58" r="4.5" fill="#1F2438"/>
+        <circle cx="73" cy="58" r="4.5" fill="#1F2438"/>
+        <path d="M53 70 q7 6 14 0" stroke="#1F2438" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+        <circle cx="38" cy="67" r="4.2" fill="#FF9EBC" opacity=".75"/>
+        <circle cx="82" cy="67" r="4.2" fill="#FF9EBC" opacity=".75"/>
+      </svg>
+      <!-- Coco -->
+      <svg class="actor" data-actor="Coco" viewBox="0 0 120 120">
+        <rect x="30" y="82" width="60" height="30" rx="9" fill="#9B7BF0"/>
+        <rect x="44" y="106" width="12" height="11" rx="3" fill="#E8B071"/>
+        <rect x="64" y="106" width="12" height="11" rx="3" fill="#E8B071"/>
+        <rect x="52" y="78" width="16" height="10" rx="4" fill="#FF6B6B"/>
+        <rect x="26" y="26" width="68" height="58" rx="16" fill="#E8B071"/>
+        <rect x="16" y="30" width="14" height="34" rx="7" fill="#C98B4B"/>
+        <rect x="90" y="30" width="14" height="34" rx="7" fill="#C98B4B"/>
+        <rect x="42" y="58" width="36" height="24" rx="10" fill="#FFF3E2"/>
+        <ellipse cx="60" cy="64" rx="7" ry="5" fill="#3C2A1E"/>
+        <path d="M60 69 v5 M60 74 q-6 6 -11 0 M60 74 q6 6 11 0" stroke="#3C2A1E" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <circle cx="45" cy="46" r="4.5" fill="#1F2438"/>
+        <circle cx="75" cy="46" r="4.5" fill="#1F2438"/>
+        <circle cx="45" cy="45" r="1.6" fill="#fff"/>
+        <circle cx="75" cy="45" r="1.6" fill="#fff"/>
+      </svg>
+    </div>
+
+    <div class="bubble-line">
+      <div class="bubble" id="bubble" aria-live="polite" aria-atomic="true"></div>
+    </div>
+
+    <div class="cc-stage">
+      <div class="cc-board">
+        <div class="cc-tray" id="ccTray" role="group" aria-label="Things to count"></div>
+        <div class="cc-tally" id="ccTally" aria-live="polite" aria-label="Count so far">0</div>
+      </div>
+      <div class="cc-blocks is-waiting" id="ccBlocks" role="group" aria-label="Number blocks 1 to 5"></div>
+      <div class="game-next"><button class="btn btn-primary" id="ccNext" type="button" hidden>Next ▶</button></div>
+    </div>
+  </div>
+
+  <noscript>
+    <p style="text-align:center;margin-top:20px;">This game needs JavaScript. 학습지를 출력하시려면 <a href="../worksheets/count-with-coco.html">Count with Coco 학습지</a>를 이용해 주세요.</p>
+  </noscript>
+
+  <section class="parent-note">
+    <h2>For parents · 부모님께</h2>
+    <p>This is the game version of our <strong>Count with Coco</strong> videos. The first three rounds are the same as video #1: one apple, two balls, three ducks. Each tap counts one thing out loud, then your child picks the number block. A wrong block only wobbles and nobody is rushed.</p>
+    <p>영상 <strong>Count with Coco</strong> 시리즈의 게임판이에요. 1~3라운드는 영상 #1과 같은 사과 1개, 공 2개, 오리 3마리예요. 하나씩 누를 때마다 “One! Two!” 하고 세어 주니, 아이가 함께 소리 내어 세게 해 주세요. 마이크는 쓰지 않고, 이 페이지에는 광고가 없습니다.</p>
+    <p>More: <a href="../worksheets/count-with-coco.html">Count with Coco worksheet</a> · <a href="mystery-box.html">Mystery Box game</a> · <a href="https://www.youtube.com/@bloxabc_kids" rel="noopener">Count with Coco videos on YouTube</a></p>
+  </section>
+</main>
+
+<div class="win" id="win" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+  <div class="win-card">
+    <div class="win-emoji" aria-hidden="true">🔢</div>
+    <h2 id="winTitle">You counted to five!</h2>
+    <div class="win-letters">1 · 2 · 3 · 4 · 5</div>
+    <p style="color:var(--ink-soft);margin:6px 0 0;">다섯까지 모두 셌어요. 잘했어요!</p>
+    <div class="win-actions">
+      <button class="btn btn-primary" type="button" id="winAgain">Play again</button>
+      <a class="btn btn-ghost" href="../worksheets/count-with-coco.html">Print the worksheet</a>
+    </div>
+  </div>
+</div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<script src="../assets/js/blox-kit.js" defer></script>
+<script src="../assets/js/count-with-coco.js" defer></script>
+</body>
+</html>
