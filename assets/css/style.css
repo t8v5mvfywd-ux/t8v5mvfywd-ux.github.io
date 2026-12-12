@@ -1258,6 +1258,11 @@ li { margin-bottom: 0.35rem; }
   .name-line { text-align: right; }
   .task { margin-bottom: 6mm; }
 
+  /* 인쇄 밀도: 여섯 문제짜리 학습지(수수께끼 등)도 A4 한 장에 들어가도록 문항 박스 여백만 조금 줄인다. */
+  .riddle { padding: 2mm 3mm; margin-bottom: 2mm; }
+  .riddle .q { margin-bottom: 1.8mm; }
+  .riddle .opt { padding: 1mm 2.5mm; }
+
   /* A4 인쇄 폭(≈718px)은 780px 분기점에 걸려 1단으로 무너지므로,
      인쇄에서는 화면과 같은 2단/4단 그리드를 유지한다 (A4 1장 유지). */
   .trace-row, .match-grid, .draw-grid, .begin-grid, .letter-grid, .write-grid {
