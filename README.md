@@ -13,6 +13,7 @@
 ```
 bloxabc-site/
 ├── index.html                     # 홈 (히어로, 캐릭터, 학습지 카드, 게임 배너, 인쇄 안내, 채널)
+├── videos.html                    # ★ 영상 모음 (시리즈 필터, 누르면 재생, 영상별 게임·학습지 연결)
 ├── about.html                     # 사이트 소개 (애드센스 필수, 영·한)
 ├── privacy.html                   # 개인정보처리방침 + 쿠키/AdSense 고지 (영·한 전문)
 ├── contact.html                   # 문의 (ppbkr@naver.com, 채널 안내)
@@ -37,6 +38,8 @@ bloxabc-site/
     │   └── game.css               # 게임 전용 스타일
     ├── js/
     │   ├── main.js                # 모바일 메뉴, 인쇄 버튼, 연도 표시
+    │   ├── videos-data.js         # 영상 목록 (tools/sync_videos.py 가 관리)
+    │   ├── videos.js              # 영상 카드·필터·재생 창 (홈 최신 4편 + videos.html)
     │   ├── phonics-egg.js         # 게임 로직 (Web Speech API + WebAudio 효과음)
     │   └── opposite-match.js      # 반대말 짝짓기 게임 로직
     ├── fonts/
@@ -51,6 +54,8 @@ bloxabc-site/
         └── apple-touch-icon.png
 ```
 
+> 예외는 하나: 방문자가 영상 카드의 재생 버튼을 누를 때에만 유튜브 플레이어(`youtube-nocookie.com`)를 불러옵니다. 누르기 전에는 유튜브에 아무 요청도 가지 않습니다.
+>
 > 이 사이트는 **외부 CDN·폰트·분석 도구를 전혀 불러오지 않습니다.** 모든 요청이 자기 도메인 안에서 끝나므로 속도가 빠르고, 개인정보처리방침에 적은 내용과 실제 동작이 일치합니다.
 
 ---
@@ -160,6 +165,25 @@ GitHub Pages **프로젝트 사이트**는 하위 경로(`/저장소명/`)로 �
 - 5쌍을 모두 맞추면 색종이 + “All five pairs!” 카드. `Play again`은 오른쪽 카드 순서를 새로 섞습니다.
 - **소리·조작·개인정보·접근성:** 알 게임과 같습니다(en-US 음성 + WebAudio 차임, Sound ON/OFF, 키보드 Tab+Enter, `prefers-reduced-motion` 대응, 외부 요청 0건, 광고 없음).
 - 쌍을 바꾸려면 `assets/js/opposite-match.js`의 `PAIRS` 배열만 고치면 됩니다(단어·한글 뜻·이모지·색).
+
+---
+
+## 7-1. 영상 연동 (`videos.html`, 홈 `#videos`)
+
+- 카드 그림은 사이트가 직접 그립니다(시리즈 색 + 배지 + 큰 글자 + 이모지). 유튜브 썸네일을 불러오지 않습니다.
+- 카드를 누르면 화면 위 재생 창이 열리고 그때 `youtube-nocookie.com` 플레이어를 불러옵니다. 창을 닫으면 플레이어를 지웁니다.
+- 카드마다 같은 시리즈의 게임·학습지 버튼이 붙습니다. 연결표는 `assets/js/videos.js` 맨 위 `SERIES` 에 있습니다. 파닉스 #3 이후는 `#g-l`, Mystery Box #N 은 `#boxN` 으로 바로 열립니다.
+- `published`(KST) 시각이 지난 편만 보이므로, 예약 업로드 링크를 미리 넣어 두면 공개 시각에 맞춰 자동으로 나타납니다.
+- `videos.html#phonics-egg` 처럼 시리즈 이름을 붙이면 그 시리즈만 걸러서 엽니다.
+
+**영상 목록 갱신** — 영상 링크의 원본은 Bloxabc-studio 의 `episodes/queue.json`(하피가 `links` 기록)입니다.
+
+```bash
+python3 tools/sync_videos.py --queue ../Bloxabc-studio/episodes/queue.json
+git add assets/js/videos-data.js && git commit -m "chore(claude): 영상 목록 동기화" && git push
+```
+
+매일 새벽 Claude 예약 작업이 이 동기화를 실행합니다. 큐에 없는 초기 편(ep-01~05)은 `videos-data.js` 에 직접 들어 있고 스크립트가 지우지 않습니다.
 
 ---
 
