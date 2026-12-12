@@ -65,6 +65,9 @@ python3 -m http.server 8000
 
 ## 3. 배포 (GitHub Pages)
 
+> **배포 완료 (2026-12-13)** — 라이브 주소: **https://t8v5mvfywd-ux.github.io/**
+> 저장소: `t8v5mvfywd-ux/t8v5mvfywd-ux.github.io` (public, 사용자 사이트) · Source: `main` / `/ (root)` · HTTPS 적용
+
 1. 새 저장소를 만들고(예: `bloxabc-site`) 이 폴더의 **내용물**을 최상위에 올립니다.
    ```bash
    git init
@@ -162,9 +165,9 @@ GitHub Pages **프로젝트 사이트**는 하위 경로(`/저장소명/`)로 �
 
 ## 9. 남은 일 체크리스트
 
-- [ ] 저장소 만들고 GitHub Pages(또는 Cloudflare Pages) 배포 — **정건님 GitHub 계정 필요**
+- [x] 저장소 만들고 GitHub Pages(또는 Cloudflare Pages) 배포 — https://t8v5mvfywd-ux.github.io/
 - [ ] 커스텀 도메인 연결(선택)
-- [ ] `YOUR-DOMAIN` 치환, `404.html` 경로 확인
+- [x] `YOUR-DOMAIN` 치환, `404.html` 경로 확인 (루트 사용자 사이트라 `/assets` 절대경로 그대로 동작)
 - [ ] AdSense 사이트 추가 → 소유 확인 → `ads.txt` → 승인 후 로더/광고 단위 삽입
 - [ ] 서치콘솔·네이버 서치어드바이저에 sitemap 제출
 - [ ] 학습지 4~6종 더 추가(색깔·숫자·모양) — 승인 후 트래픽 확대용
