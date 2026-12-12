@@ -142,6 +142,7 @@
 
   function win() {
     winEl.classList.add("show");
+    if (window.BloxStickers) window.BloxStickers.award("mystery-box");
     K.chime("dingdong");
     K.say("You opened every box! Well done!");
     K.confetti(confettiEl);

@@ -349,6 +349,7 @@
       return '<b>' + p.left.word + '</b> · <b>' + p.right.word + '</b>';
     }).join(" &nbsp;·&nbsp; ");
     winEl.classList.add("show");
+    if (window.BloxStickers) window.BloxStickers.award("opposite-match");
     speak("Big and small, hot and cold, up and down, fast and slow, happy and sad. Well done!");
     confetti();
     var first = winEl.querySelector("button");

@@ -20,6 +20,7 @@ bloxabc-site/
 ├── 404.html                       # GitHub Pages용 404
 ├── robots.txt                     # 크롤링 허용 + sitemap 위치
 ├── sitemap.xml                    # 사이트맵 (도메인 치환 필요)
+├── stickers.html                  # ★ 스티커 도장판 (게임을 끝내면 스티커, 기록은 그 기기에만)
 ├── games/
 │   ├── phonics-egg.html           # ★ 태블릿·폰·PC용 인터랙티브 파닉스 게임 (A~F, G~L 두 바구니)
 │   ├── opposite-match.html        # ★ 반대말 짝짓기 게임 (5쌍)
@@ -31,7 +32,8 @@ bloxabc-site/
 │   ├── phonics-abc.html           # 파닉스 A·B·C 학습지 (A4 2장)
 │   ├── riddles.html               # 3-Second Riddles 학습지 (A4 1장)
 │   ├── mystery-box.html           # Mystery Box 그림자 잇기 학습지 (A4 1장)
-│   └── count-with-coco.html       # Count with Coco 세고 동그라미 학습지 (A4 1장)
+│   ├── count-with-coco.html       # Count with Coco 세고 동그라미 학습지 (A4 1장)
+│   └── weekly-plan.html           # 부모용 주간 플랜: 최근 영상 7편 하루 한 편 체크표 (videos-data.js로 채움)
 └── assets/
     ├── css/
     │   ├── style.css              # 공통 디자인 + @media print (A4 인쇄 레이아웃)
@@ -41,7 +43,9 @@ bloxabc-site/
     │   ├── videos-data.js         # 영상 목록 (tools/sync_videos.py 가 관리)
     │   ├── videos.js              # 영상 카드·필터·재생 창 (홈 최신 4편 + videos.html)
     │   ├── phonics-egg.js         # 게임 로직 (Web Speech API + WebAudio 효과음)
-    │   └── opposite-match.js      # 반대말 짝짓기 게임 로직
+    │   ├── opposite-match.js      # 반대말 짝짓기 게임 로직
+    │   ├── stickers.js            # 스티커 도장판 (게임 끝나면 award, localStorage만 사용)
+    │   └── weekly-plan.js         # 주간 플랜 표 채우기 (videos-data.js의 공개된 최근 7편)
     ├── fonts/
     │   └── Fredoka.ttf            # 로고·제목용 라틴 폰트 (오프라인 호스팅, 외부 요청 없음)
     └── img/
@@ -153,7 +157,7 @@ GitHub Pages **프로젝트 사이트**는 하위 경로(`/저장소명/`)로 �
 - 열린 알을 다시 누르면 소리가 반복됩니다(유아가 가장 좋아하는 동작). 6개를 다 찾으면 색종이 + “You found them all!” 카드.
 - **소리:** Web Speech API(`speechSynthesis`, en-US, 느린 속도) + WebAudio로 만든 작은 차임. 음성이 없는 브라우저·기기에서는 차임과 화면 표시로만 진행됩니다. 상단 `Sound` 버튼으로 언제든 음소거.
 - **조작:** 마우스·터치·키보드(Tab + Enter) 모두 지원. `prefers-reduced-motion` 설정 시 흔들림·색종이 애니메이션을 끕니다.
-- **개인정보:** 외부 요청 0건, 저장(localStorage) 없음, 광고 없음. 아이가 누른 내용은 어디에도 전송되지 않습니다.
+- **개인정보:** 외부 요청 0건, 광고 없음. 게임을 끝내면 받은 스티커만 그 기기의 localStorage(`bloxabc.stickers.v1`)에 남고, 어디에도 전송되지 않습니다. 도장판의 ‘스티커 지우기’로 삭제.
 - 새 세트(M~R 등)는 `assets/js/phonics-egg.js`의 `SETS` 배열에 하나 더 넣고, 게임 페이지에 `data-egg-set` 버튼을 하나 추가하면 됩니다.
 
 ---

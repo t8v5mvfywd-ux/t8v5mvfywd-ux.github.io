@@ -139,6 +139,7 @@
 
   function win() {
     winEl.classList.add("show");
+    if (window.BloxStickers) window.BloxStickers.award("count-with-coco");
     K.chime("dingdong");
     K.say("One, two, three, four, five! You counted them all!");
     K.confetti(confettiEl);

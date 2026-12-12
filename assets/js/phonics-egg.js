@@ -259,6 +259,7 @@
 
   function win() {
     winEl.classList.add("show");
+    if (window.BloxStickers) window.BloxStickers.award("phonics-" + SETS[setIndex].id);
     speak(ITEMS.map(function (it) { return it.letter; }).join(", ") + ". Well done!");
     confetti();
     var first = winEl.querySelector("button");
