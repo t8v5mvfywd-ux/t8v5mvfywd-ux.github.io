@@ -20,7 +20,8 @@ bloxabc-site/
 ├── robots.txt                     # 크롤링 허용 + sitemap 위치
 ├── sitemap.xml                    # 사이트맵 (도메인 치환 필요)
 ├── games/
-│   └── phonics-egg.html           # ★ 태블릿·폰·PC용 인터랙티브 파닉스 게임 (A~F)
+│   ├── phonics-egg.html           # ★ 태블릿·폰·PC용 인터랙티브 파닉스 게임 (A~F)
+│   └── opposite-match.html        # ★ 반대말 짝짓기 게임 (5쌍)
 ├── worksheets/
 │   ├── index.html                 # 학습지 허브 + 인쇄 가이드 + FAQ
 │   ├── opposite-words.html        # 반대말 학습지 (A4 1장)
@@ -32,7 +33,8 @@ bloxabc-site/
     │   └── game.css               # 게임 전용 스타일
     ├── js/
     │   ├── main.js                # 모바일 메뉴, 인쇄 버튼, 연도 표시
-    │   └── phonics-egg.js         # 게임 로직 (Web Speech API + WebAudio 효과음)
+    │   ├── phonics-egg.js         # 게임 로직 (Web Speech API + WebAudio 효과음)
+    │   └── opposite-match.js      # 반대말 짝짓기 게임 로직
     ├── fonts/
     │   └── Fredoka.ttf            # 로고·제목용 라틴 폰트 (오프라인 호스팅, 외부 요청 없음)
     └── img/
@@ -116,7 +118,7 @@ GitHub Pages **프로젝트 사이트**는 하위 경로(`/저장소명/`)로 �
    ```
 5. `ads.txt`를 루트에 추가: `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`
 
-**광고를 넣지 말아야 할 곳:** 게임 페이지(`games/phonics-egg.html`)는 만 2~6세가 직접 쓰는 화면이므로 광고 코드를 넣지 않았습니다. 아동 대상 콘텐츠에 맞춤형 광고를 붙이면 AdSense 정책 위반 위험이 있어, 그대로 두는 것을 권합니다. 개인정보처리방침·문의 페이지에도 광고 자리를 두지 않았습니다.
+**광고를 넣지 말아야 할 곳:** 게임 페이지(`games/phonics-egg.html`, `games/opposite-match.html`)는 만 2~6세가 직접 쓰는 화면이므로 광고 코드를 넣지 않았습니다. 아동 대상 콘텐츠에 맞춤형 광고를 붙이면 AdSense 정책 위반 위험이 있어, 그대로 두는 것을 권합니다. 개인정보처리방침·문의 페이지에도 광고 자리를 두지 않았습니다.
 
 **광고 자리 목록** (`data-ad-slot` 값으로 검색):
 
@@ -146,7 +148,17 @@ GitHub Pages **프로젝트 사이트**는 하위 경로(`/저장소명/`)로 �
 
 ---
 
-## 7. 콘텐츠 추가 규칙
+## 7. 반대말 짝짓기 게임 (`games/opposite-match.html`)
+
+- 왼쪽 단어 카드(BIG · HOT · UP · FAST · HAPPY)와 오른쪽 반대말 카드(순서 섞임)를 하나씩 눌러 5쌍을 맞춥니다.
+- 맞으면 두 카드가 초록으로 빛나며 **“BIG and SMALL!”** 처럼 문장을 읽어 주고 캐릭터가 응원합니다. 틀리면 부드럽게 흔들리기만 하고 감점·시간 제한은 없습니다. 맞춘 카드를 다시 누르면 문장을 한 번 더 들려줍니다.
+- 5쌍을 모두 맞추면 색종이 + “All five pairs!” 카드. `Play again`은 오른쪽 카드 순서를 새로 섞습니다.
+- **소리·조작·개인정보·접근성:** 알 게임과 같습니다(en-US 음성 + WebAudio 차임, Sound ON/OFF, 키보드 Tab+Enter, `prefers-reduced-motion` 대응, 외부 요청 0건, 광고 없음).
+- 쌍을 바꾸려면 `assets/js/opposite-match.js`의 `PAIRS` 배열만 고치면 됩니다(단어·한글 뜻·이모지·색).
+
+---
+
+## 8. 콘텐츠 추가 규칙
 
 - **새 학습지**는 `worksheets/opposite-words.html`을 복제해 제목·과제(task)만 바꾸는 것이 가장 빠릅니다. `@media print` 규칙과 `.sheet` 구조를 유지하면 A4 한 장으로 깔끔하게 출력됩니다.
 - 과제는 **`.task` 블록 하나 = 한 문제**, 인쇄 시 `break-inside: avoid`로 잘리지 않습니다. A4 한 장에 `.task` 3~4개가 적당합니다.
@@ -155,7 +167,7 @@ GitHub Pages **프로젝트 사이트**는 하위 경로(`/저장소명/`)로 �
 
 ---
 
-## 8. 라이선스·사용 범위
+## 9. 라이선스·사용 범위
 
 - 학습지·캐릭터·이미지: **BloxABC** 소유. 가정·교실에서 무료 출력 가능, **재판매·재업로드 금지**.
 - 코드(HTML/CSS/JS): 사이트 운영 목적으로 자유롭게 수정 가능.
@@ -163,11 +175,12 @@ GitHub Pages **프로젝트 사이트**는 하위 경로(`/저장소명/`)로 �
 
 ---
 
-## 9. 남은 일 체크리스트
+## 10. 남은 일 체크리스트
 
 - [x] 저장소 만들고 GitHub Pages(또는 Cloudflare Pages) 배포 — https://t8v5mvfywd-ux.github.io/
 - [ ] 커스텀 도메인 연결(선택)
 - [x] `YOUR-DOMAIN` 치환, `404.html` 경로 확인 (루트 사용자 사이트라 `/assets` 절대경로 그대로 동작)
+- [x] 두 번째 게임 추가·배포 (2026-12-13, `games/opposite-match.html`)
 - [ ] AdSense 사이트 추가 → 소유 확인 → `ads.txt` → 승인 후 로더/광고 단위 삽입
 - [ ] 서치콘솔·네이버 서치어드바이저에 sitemap 제출
 - [ ] 학습지 4~6종 더 추가(색깔·숫자·모양) — 승인 후 트래픽 확대용
