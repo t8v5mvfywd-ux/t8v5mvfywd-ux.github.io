@@ -727,6 +727,31 @@ li { margin-bottom: 0.35rem; }
   50% { transform: translateY(-7px) rotate(3deg); }
 }
 
+/* Second game banner (Opposite Words Match) */
+.game-banner--alt {
+  margin-top: clamp(16px, 3vw, 26px);
+  background:
+    radial-gradient(420px 220px at 12% 6%, #fff6e6 0%, transparent 70%),
+    linear-gradient(135deg, #fdf1f8 0%, #eef7ff 100%);
+}
+.pair-row { display: flex; flex-direction: column; gap: 10px; padding: 8px 0; }
+.pair-line { display: flex; align-items: center; justify-content: center; gap: clamp(4px, 1.4vw, 12px); }
+.pair-chip {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(0.72rem, 0.6rem + 0.9vw, 1.02rem);
+  white-space: nowrap;
+  background: #fff;
+  border: 2.5px solid var(--line);
+  border-radius: 14px;
+  padding: 7px clamp(8px, 1.6vw, 14px);
+  box-shadow: 0 4px 0 rgba(31, 36, 56, 0.09);
+  color: var(--ink);
+}
+.pair-line:nth-child(2) .pair-chip { border-color: #ffd0dc; }
+.pair-line:nth-child(3) .pair-chip { border-color: #d5e5ff; }
+.pair-arrow { font-size: 1rem; color: var(--ink-faint); }
+
 /* ---------- 8) Ad slots ---------- */
 .ad-slot {
   display: grid;

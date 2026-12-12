@@ -360,11 +360,145 @@
 .parent-note p { margin: 0 0 8px; }
 .parent-note p:last-child { margin: 0; }
 
+/* =========================================================
+   Opposite Words Match (games/opposite-match.html)
+   Two columns: tap a word, tap its opposite.
+   ========================================================= */
+.om-board {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(8px, 2.2vw, 24px);
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(4px, 1.4vw, 12px) 0 0;
+}
+.om-col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, 1.2vw, 8px);
+  min-width: 0;
+}
+.om-col-label {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--ink-faint);
+}
+.om-col-cards {
+  display: grid;
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: clamp(7px, 2vw, 16px);
+  flex: 1;
+}
+
+.om-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 1.8vw, 14px);
+  padding: clamp(9px, 2vw, 15px) clamp(9px, 2.2vw, 18px);
+  min-height: clamp(54px, 13vw, 78px);
+  border: 3px solid rgba(31, 36, 56, 0.13);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 6px 0 rgba(31, 36, 56, 0.09);
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+.om-card--left { background: linear-gradient(120deg, #fff 55%, var(--card-soft, #f4f7ff) 100%); }
+.om-card--right { background: linear-gradient(240deg, #fff 55%, var(--card-soft, #f4f7ff) 100%); }
+.om-card:hover { transform: translateY(-2px); }
+.om-card:active { transform: translateY(1px) scale(0.99); }
+.om-card:focus-visible { outline: 4px solid var(--blue); outline-offset: 4px; }
+
+.om-icon {
+  font-size: clamp(1.35rem, 3.6vw, 2rem);
+  line-height: 1;
+  flex: none;
+}
+.om-words { display: flex; flex-direction: column; min-width: 0; }
+.om-word {
+  font-size: clamp(0.92rem, 2.6vw, 1.22rem);
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+.om-gloss {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(0.62rem, 1.7vw, 0.76rem);
+  color: var(--ink-faint);
+  margin-top: 1px;
+}
+
+/* chosen/selected */
+.om-card.is-selected {
+  border-color: var(--card, var(--blue));
+  box-shadow: 0 0 0 4px var(--card-soft, #e8efff), 0 6px 0 rgba(31, 36, 56, 0.12);
+  transform: translateY(-2px);
+}
+.om-card.is-selected .om-word { color: var(--card, var(--blue-deep)); }
+
+/* matched pair */
+.om-card .om-spark {
+  position: absolute;
+  right: 6px;
+  top: -8px;
+  font-size: 1.05rem;
+  opacity: 0;
+  pointer-events: none;
+}
+.om-card.is-matched {
+  border-color: var(--mint);
+  background: linear-gradient(160deg, #ffffff 0%, #eafaf3 100%);
+  box-shadow: 0 0 0 3px rgba(53, 191, 160, 0.22), 0 6px 0 rgba(31, 36, 56, 0.08);
+  animation: omMatchPop 0.5s cubic-bezier(0.2, 1.5, 0.5, 1);
+  cursor: pointer;
+}
+.om-card.is-matched .om-word { color: #1d8f76; }
+.om-card.is-matched .om-spark { opacity: 1; animation: sparkleOut 1.1s ease forwards; }
+@keyframes omMatchPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.06) rotate(-1.5deg); }
+  100% { transform: scale(1); }
+}
+
+/* wrong pair: soft wobble, nothing is taken away */
+.om-card.is-wrong { border-color: #f5b8b8; animation: omShake 0.5s ease; }
+@keyframes omShake {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-5px) rotate(-1.2deg); }
+  38% { transform: translateX(5px) rotate(1.2deg); }
+  58% { transform: translateX(-4px) rotate(-0.8deg); }
+  78% { transform: translateX(3px) rotate(0.6deg); }
+}
+
+/* win card pair list */
+.win-pairs {
+  font-family: var(--font-display);
+  font-size: clamp(0.78rem, 2.4vw, 0.95rem);
+  line-height: 1.6;
+  color: var(--ink-soft);
+  margin: 6px 0 2px;
+}
+.win-pairs b { color: var(--blue-deep); }
+
 @media (max-width: 560px) {
   .egg-grid { gap: 10px; }
   .egg { aspect-ratio: 3 / 3.6; }
   .bubble { padding: 7px 14px; }
   .game-tools .tool-btn { padding: 8px 11px; font-size: 0.82rem; }
+  .om-board { gap: 8px; }
+  .om-card { padding: 8px 9px; gap: 6px; border-width: 2.5px; border-radius: 16px; }
+  .om-card .om-spark { right: 2px; font-size: 0.9rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -375,4 +509,8 @@
   .egg.is-open::after { animation: none !important; }
   .egg.is-open .egg-reveal { animation: none; }
   .confetti { display: none; }
+  .om-card.is-matched,
+  .om-card.is-wrong,
+  .om-card.is-matched .om-spark { animation: none !important; }
+  .om-card.is-matched .om-spark { opacity: 1; }
 }
