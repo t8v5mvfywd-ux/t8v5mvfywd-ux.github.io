@@ -754,6 +754,10 @@ li { margin-bottom: 0.35rem; }
 .ad-slot--leaderboard { min-height: 96px; }
 .ad-slot--inline { min-height: 260px; }
 
+/* AdSense 승인 전: 광고 자리(자리표시자)는 화면에 보이지 않게 숨김.
+   승인 후 광고 단위를 넣을 때 이 규칙 한 줄을 지우면 위 스타일대로 다시 나타납니다. */
+.ad-slot { display: none; }
+
 /* ---------- 9) Content pages ---------- */
 .page-hero { padding: clamp(30px, 4vw, 52px) 0 8px; }
 .page-hero h1 { margin-bottom: 12px; }
@@ -1250,8 +1254,16 @@ li { margin-bottom: 0.35rem; }
   .sheet:last-of-type { page-break-after: auto; }
   .sheet-stage { padding: 0; overflow: visible; }
 
-  .sheet-head { padding-bottom: 5mm; margin-bottom: 5mm; }
+  .sheet-head { padding-bottom: 5mm; margin-bottom: 5mm; flex-direction: row; align-items: flex-start; gap: 10mm; }
+  .name-line { text-align: right; }
   .task { margin-bottom: 6mm; }
+
+  /* A4 인쇄 폭(≈718px)은 780px 분기점에 걸려 1단으로 무너지므로,
+     인쇄에서는 화면과 같은 2단/4단 그리드를 유지한다 (A4 1장 유지). */
+  .trace-row, .match-grid, .draw-grid, .begin-grid, .letter-grid, .write-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pick-grid { grid-template-columns: repeat(4, 1fr); }
   .draw-box { min-height: 30mm; }
 
   /* Keep pastel hints readable in mono print */
