@@ -1264,11 +1264,14 @@ li { margin-bottom: 0.35rem; }
   .riddle .opt { padding: 1mm 2.5mm; }
 
   /* A4 인쇄 폭(≈718px)은 780px 분기점에 걸려 1단으로 무너지므로,
-     인쇄에서는 화면과 같은 2단/4단 그리드를 유지한다 (A4 1장 유지). */
-  .trace-row, .match-grid, .draw-grid, .begin-grid, .letter-grid, .write-grid {
+     인쇄에서는 화면과 같은 다단 그리드를 유지한다 (학습지 쪽수가 화면 설계와 같아진다). */
+  .trace-row, .match-grid, .draw-grid, .begin-grid, .write-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+  .letter-grid { grid-template-columns: repeat(3, 1fr); }
   .pick-grid { grid-template-columns: repeat(4, 1fr); }
+  .letter-panel { padding: 3mm; }
+  .write-line { height: 10mm; }
   .draw-box { min-height: 30mm; }
 
   /* Keep pastel hints readable in mono print */
