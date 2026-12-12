@@ -20,7 +20,7 @@ bloxabc-site/
 ├── robots.txt                     # 크롤링 허용 + sitemap 위치
 ├── sitemap.xml                    # 사이트맵 (도메인 치환 필요)
 ├── games/
-│   ├── phonics-egg.html           # ★ 태블릿·폰·PC용 인터랙티브 파닉스 게임 (A~F)
+│   ├── phonics-egg.html           # ★ 태블릿·폰·PC용 인터랙티브 파닉스 게임 (A~F, G~L 두 바구니)
 │   ├── opposite-match.html        # ★ 반대말 짝짓기 게임 (5쌍)
 │   ├── mystery-box.html           # ★ Mystery Box 상자 게임 (영상 Mystery Box 시리즈와 같은 순서, #box2 처럼 상자 번호로 바로 열기)
 │   └── count-with-coco.html       # ★ 숫자 세기 게임 1~5 (영상 Count with Coco 시리즈 연동)
@@ -141,14 +141,15 @@ GitHub Pages **프로젝트 사이트**는 하위 경로(`/저장소명/`)로 �
 
 ## 6. 파닉스 알 게임 (`games/phonics-egg.html`)
 
-- 알 6개를 누르면 → 흔들림 → 깨짐 → **A~F 글자 블록 + 단어 + 그림(이모지) + 영어 음성**이 나옵니다.
-- 단어: **A** apple 🍎 / **B** ball ⚽ / **C** cat 🐱 / **D** dog 🐶 / **E** egg 🥚 / **F** frog 🐸 (학습지·영상과 같은 단어)
+- 알 6개씩 두 바구니(**A~F**, **G~L**)가 있습니다. 위쪽 버튼으로 바꾸고, 주소 끝에 `#g-l`을 붙이면 G~L로 바로 열립니다. 다 찾으면 “Next eggs: G–L” 버튼이 나옵니다.
+- 알을 누르면 → 흔들림 → 깨짐 → **글자 블록 + 단어 + 그림(이모지) + 영어 음성**이 나옵니다.
+- 단어(영상 Phonics Egg #1~#4와 같음): **A** apple 🍎 / **B** ball ⚽ / **C** cat 🐱 / **D** dog 🐶 / **E** egg 🥚 / **F** frog 🐸 · **G** gift 🎁 / **H** hat 🎩 / **I** igloo (SVG 그림) / **J** juice 🧃 / **K** kite 🪁 / **L** lion 🦁
 - 캐릭터 Bibo·Bobi·Coco가 단어마다 번갈아 등장해 점프하고, 말풍선에 단어가 표시됩니다.
 - 열린 알을 다시 누르면 소리가 반복됩니다(유아가 가장 좋아하는 동작). 6개를 다 찾으면 색종이 + “You found them all!” 카드.
 - **소리:** Web Speech API(`speechSynthesis`, en-US, 느린 속도) + WebAudio로 만든 작은 차임. 음성이 없는 브라우저·기기에서는 차임과 화면 표시로만 진행됩니다. 상단 `Sound` 버튼으로 언제든 음소거.
 - **조작:** 마우스·터치·키보드(Tab + Enter) 모두 지원. `prefers-reduced-motion` 설정 시 흔들림·색종이 애니메이션을 끕니다.
 - **개인정보:** 외부 요청 0건, 저장(localStorage) 없음, 광고 없음. 아이가 누른 내용은 어디에도 전송되지 않습니다.
-- 확장 아이디어: G~L, M~R, S~Z 세트를 같은 파일의 `ITEMS` 배열만 바꿔 추가하거나, `?set=2` 같은 파라미터로 세트를 고르게 할 수 있습니다.
+- 새 세트(M~R 등)는 `assets/js/phonics-egg.js`의 `SETS` 배열에 하나 더 넣고, 게임 페이지에 `data-egg-set` 버튼을 하나 추가하면 됩니다.
 
 ---
 

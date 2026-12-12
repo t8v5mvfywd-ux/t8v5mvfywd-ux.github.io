@@ -6,14 +6,35 @@
 (function () {
   "use strict";
 
-  var ITEMS = [
-    { letter: "A", word: "apple",  gloss: "사과",   icon: "🍎", color: "#ff6b6b", soft: "#ffe9e6", actor: "Bibo" },
-    { letter: "B", word: "ball",   gloss: "공",     icon: "⚽", color: "#4e7cf6", soft: "#e8efff", actor: "Bobi" },
-    { letter: "C", word: "cat",    gloss: "고양이", icon: "🐱", color: "#f0b000", soft: "#fff5d9", actor: "Coco" },
-    { letter: "D", word: "dog",    gloss: "강아지", icon: "🐶", color: "#9b7bf0", soft: "#f0eaff", actor: "Bibo" },
-    { letter: "E", word: "egg",    gloss: "달걀",   icon: "🥚", color: "#35bfa0", soft: "#e2f8f0", actor: "Bobi" },
-    { letter: "F", word: "frog",   gloss: "개구리", icon: "🐸", color: "#f272a1", soft: "#ffe8f0", actor: "Coco" }
+  // Two baskets of six eggs. Words match the Phonics Egg videos (#1 ABC, #2 DEF, #3 GHI, #4 JKL).
+  var SETS = [
+    { id: "a-f", label: "A–F", items: [
+      { letter: "A", word: "apple",  gloss: "사과",   icon: "🍎", color: "#ff6b6b", soft: "#ffe9e6", actor: "Bibo" },
+      { letter: "B", word: "ball",   gloss: "공",     icon: "⚽", color: "#4e7cf6", soft: "#e8efff", actor: "Bobi" },
+      { letter: "C", word: "cat",    gloss: "고양이", icon: "🐱", color: "#f0b000", soft: "#fff5d9", actor: "Coco" },
+      { letter: "D", word: "dog",    gloss: "강아지", icon: "🐶", color: "#9b7bf0", soft: "#f0eaff", actor: "Bibo" },
+      { letter: "E", word: "egg",    gloss: "달걀",   icon: "🥚", color: "#35bfa0", soft: "#e2f8f0", actor: "Bobi" },
+      { letter: "F", word: "frog",   gloss: "개구리", icon: "🐸", color: "#f272a1", soft: "#ffe8f0", actor: "Coco" }
+    ] },
+    { id: "g-l", label: "G–L", items: [
+      { letter: "G", word: "gift",   gloss: "선물",   icon: "🎁", color: "#ff6b6b", soft: "#ffe9e6", actor: "Bibo" },
+      { letter: "H", word: "hat",    gloss: "모자",   icon: "🎩", color: "#4e7cf6", soft: "#e8efff", actor: "Coco" },
+      { letter: "I", word: "igloo",  gloss: "이글루", icon: "",         color: "#f0b000", soft: "#fff5d9", actor: "Coco" },
+      { letter: "J", word: "juice",  gloss: "주스",   icon: "🧃", color: "#9b7bf0", soft: "#f0eaff", actor: "Bobi" },
+      { letter: "K", word: "kite",   gloss: "연",     icon: "🪁", color: "#35bfa0", soft: "#e2f8f0", actor: "Bobi" },
+      { letter: "L", word: "lion",   gloss: "사자",   icon: "🦁", color: "#f272a1", soft: "#ffe8f0", actor: "Coco" }
+    ] }
   ];
+  var IGLOO = "<svg viewBox=\"0 0 64 48\" width=\"1.2em\" height=\"0.9em\" role=\"img\" aria-hidden=\"true\"><path d=\"M4 46 A28 28 0 0 1 60 46 Z\" fill=\"#eaf6ff\" stroke=\"#7fb3d9\" stroke-width=\"3\"/><path d=\"M8 34 H56 M14 24 H50 M32 18 V34 M20 34 V46 M44 34 V46 M24 24 V34 M40 24 V34\" stroke=\"#7fb3d9\" stroke-width=\"2\"/><path d=\"M24 46 V40 A8 8 0 0 1 40 40 V46 Z\" fill=\"#35506b\"/></svg>";
+  SETS[1].items[2].icon = IGLOO;
+
+  function setFromHash() {
+    var h = (location.hash || "").toLowerCase().replace("#", "");
+    if (h === "g-l" || h === "ghi" || h === "jkl" || h === "gl") return 1;
+    return 0;
+  }
+  var setIndex = setFromHash();
+  var ITEMS = SETS[setIndex].items;
 
   var grid = document.getElementById("eggGrid");
   var foundEl = document.getElementById("found");
@@ -24,6 +45,10 @@
   var soundBtn = document.getElementById("soundBtn");
   var resetBtn = document.getElementById("resetBtn");
   var winAgain = document.getElementById("winAgain");
+  var winNext = document.getElementById("winNext");
+  var winLetters = document.getElementById("winLetters");
+  var setBtns = document.querySelectorAll("[data-egg-set]");
+  var totalEl = document.getElementById("total");
 
   if (!grid) return;
 
@@ -121,34 +146,53 @@
 
   /* ---------- build eggs ---------- */
   var eggs = [];
-  ITEMS.forEach(function (item, i) {
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "egg";
-    btn.style.setProperty("--egg", item.color);
-    btn.style.setProperty("--egg-soft", item.soft);
-    btn.setAttribute("aria-label", "Egg " + (i + 1) + ". Tap to open.");
-    btn.dataset.index = String(i);
-    btn.innerHTML =
-      '<span class="egg-shell"><span class="egg-question" aria-hidden="true">?</span></span>' +
-      '<span class="egg-crack" aria-hidden="true">💥</span>' +
-      '<span class="egg-reveal" aria-hidden="true">' +
-        '<span class="letter-block">' + item.letter + '</span>' +
-        '<span class="icon">' + item.icon + '</span>' +
-        '<span class="word">' + item.word + '</span>' +
-        '<span class="gloss">' + item.gloss + '</span>' +
-      '</span>';
-    btn.addEventListener("click", function () { onEgg(btn, i); });
-    grid.appendChild(btn);
-    eggs.push(btn);
-  });
+  var dots = [];
+  function buildSet() {
+    grid.innerHTML = "";
+    dotsEl.innerHTML = "";
+    eggs = [];
+    ITEMS.forEach(function (item, i) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "egg";
+      btn.style.setProperty("--egg", item.color);
+      btn.style.setProperty("--egg-soft", item.soft);
+      btn.setAttribute("aria-label", "Egg " + (i + 1) + ". Tap to open.");
+      btn.dataset.index = String(i);
+      btn.innerHTML =
+        '<span class="egg-shell"><span class="egg-question" aria-hidden="true">?</span></span>' +
+        '<span class="egg-crack" aria-hidden="true">💥</span>' +
+        '<span class="egg-reveal" aria-hidden="true">' +
+          '<span class="letter-block">' + item.letter + '</span>' +
+          '<span class="icon">' + item.icon + '</span>' +
+          '<span class="word">' + item.word + '</span>' +
+          '<span class="gloss">' + item.gloss + '</span>' +
+        '</span>';
+      btn.addEventListener("click", function () { onEgg(btn, i); });
+      grid.appendChild(btn);
+      eggs.push(btn);
+      dotsEl.appendChild(document.createElement("i"));
+    });
+    dots = Array.prototype.slice.call(dotsEl.querySelectorAll("i"));
+    if (totalEl) totalEl.textContent = String(ITEMS.length);
+    var letters = ITEMS.map(function (it) { return it.letter; });
+    if (winLetters) winLetters.textContent = letters.join(" ");
+    if (winNext) {
+      var other = SETS[(setIndex + 1) % SETS.length];
+      winNext.textContent = setIndex === 0 ? "Next eggs: " + other.label : "Back to " + other.label;
+    }
+    setBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", Number(b.getAttribute("data-egg-set")) === setIndex ? "true" : "false");
+    });
+  }
 
-  // progress dots
-  ITEMS.forEach(function () {
-    var dot = document.createElement("i");
-    dotsEl.appendChild(dot);
-  });
-  var dots = dotsEl.querySelectorAll("i");
+  function useSet(i) {
+    setIndex = i;
+    ITEMS = SETS[i].items;
+    reset();
+    buildSet();
+    if (history.replaceState) history.replaceState(null, "", i === 0 ? location.pathname : "#" + SETS[i].id);
+  }
 
   /* ---------- interactions ---------- */
   function onEgg(btn, i) {
@@ -215,7 +259,7 @@
 
   function win() {
     winEl.classList.add("show");
-    speak("A, B, C, D, E, F. Well done!");
+    speak(ITEMS.map(function (it) { return it.letter; }).join(", ") + ". Well done!");
     confetti();
     var first = winEl.querySelector("button");
     if (first) first.focus();
@@ -257,6 +301,19 @@
 
   resetBtn.addEventListener("click", reset);
   winAgain.addEventListener("click", reset);
+  if (winNext) winNext.addEventListener("click", function () { useSet((setIndex + 1) % SETS.length); });
+  setBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var i = Number(b.getAttribute("data-egg-set"));
+      if (i !== setIndex) useSet(i);
+    });
+  });
+  window.addEventListener("hashchange", function () {
+    var i = setFromHash();
+    if (i !== setIndex) useSet(i);
+  });
+
+  buildSet();
 
   /* ---------- sound toggle ---------- */
   soundBtn.addEventListener("click", function () {

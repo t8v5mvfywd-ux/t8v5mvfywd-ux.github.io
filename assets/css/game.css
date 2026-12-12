@@ -647,6 +647,19 @@
 .cc-blocks.is-waiting .cc-block { opacity: 0.4; cursor: default; }
 .cc-block.is-right { transform: translateY(-6px) scale(1.08); box-shadow: 0 0 0 5px rgba(53, 191, 160, 0.4), 0 6px 0 rgba(31, 36, 56, 0.22); }
 
+/* phonics egg baskets (A–F / G–L) */
+.egg-sets { display: flex; justify-content: center; gap: 10px; margin: 0 0 12px; }
+.egg-set-btn {
+  font: inherit; font-weight: 800; font-size: 1.05rem;
+  min-width: 84px; min-height: 44px; padding: 8px 18px;
+  border-radius: 999px; border: 3px solid var(--ink, #1f2438);
+  background: #fff; color: var(--ink, #1f2438); cursor: pointer;
+  touch-action: manipulation;
+}
+.egg-set-btn[aria-pressed="true"] { background: var(--mint, #35bfa0); color: #fff; border-color: var(--mint, #35bfa0); }
+.egg-set-btn:focus-visible { outline: 3px solid #4e7cf6; outline-offset: 3px; }
+.egg-reveal .icon svg { vertical-align: middle; }
+
 @media (max-width: 560px) {
   .egg-grid { gap: 10px; }
   .egg { aspect-ratio: 3 / 3.6; }
