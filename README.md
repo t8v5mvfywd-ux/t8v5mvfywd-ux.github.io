@@ -20,6 +20,10 @@ bloxabc-site/
 ├── 404.html                       # GitHub Pages용 404
 ├── robots.txt                     # 크롤링 허용 + sitemap 위치
 ├── sitemap.xml                    # 사이트맵 (도메인 치환 필요)
+├── blog/                         # ★ 한국어 블로그 (부모용 팁 글). 목록 index.html + 글 1편 = HTML 1개, 새 글은 목록·sitemap.xml에도 추가
+│   ├── index.html
+│   ├── how-to-choose-english-shorts.html
+│   └── free-phonics-worksheet-guide.html
 ├── stickers.html                  # ★ 스티커 도장판 (게임을 끝내면 스티커, 기록은 그 기기에만)
 ├── games/
 │   ├── phonics-egg.html           # ★ 태블릿·폰·PC용 인터랙티브 파닉스 게임 (A~F, G~L 두 바구니)
