@@ -29,7 +29,7 @@ bloxabc-site/
 │   ├── phonics-egg.html           # ★ 태블릿·폰·PC용 인터랙티브 파닉스 게임 (A~F, G~L 두 바구니)
 │   ├── opposite-match.html        # ★ 반대말 짝짓기 게임 (5쌍)
 │   ├── mystery-box.html           # ★ Mystery Box 상자 게임 (영상 Mystery Box 시리즈와 같은 순서, #box2 처럼 상자 번호로 바로 열기)
-│   └── count-with-coco.html       # ★ 숫자 세기 게임 1~5 (영상 Count with Coco 시리즈 연동)
+│   └── count-with-coco.html       # ★ 숫자 세기 게임 1~10 (영상 Count with Coco #1~#6 연동, #round-8 처럼 라운드 바로 열기)
 ├── worksheets/
 │   ├── index.html                 # 학습지 허브 + 인쇄 가이드 + FAQ
 │   ├── opposite-words.html        # 반대말 학습지 (A4 1장)
@@ -37,6 +37,7 @@ bloxabc-site/
 │   ├── riddles.html               # 3-Second Riddles 학습지 (A4 1장)
 │   ├── mystery-box.html           # Mystery Box 그림자 잇기 학습지 (A4 1장)
 │   ├── count-with-coco.html       # Count with Coco 세고 동그라미 학습지 (A4 1장)
+│   ├── pdf/count-1-to-10.pdf      # 1~10 숫자 학습지 PDF (A4 2장, @bloxabc_kids 표기)
 │   └── weekly-plan.html           # 부모용 주간 플랜: 최근 영상 7편 하루 한 편 체크표 (videos-data.js로 채움)
 └── assets/
     ├── css/

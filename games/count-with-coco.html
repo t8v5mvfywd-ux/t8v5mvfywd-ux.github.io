@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
-<title>Count with Coco · Free toddler counting game 1–5 · BloxABC</title>
-<meta name="description" content="A free counting game for toddlers: tap apples, balls and ducks to count them out loud from 1 to 5, then tap the number block, with Bibo, Bobi and Coco. Works on phone, tablet and PC, no sign-up, no ads.">
+<title>Count with Coco · Free toddler counting game 1–10 · BloxABC</title>
+<meta name="description" content="A free counting game for toddlers: tap apples, balls and ducks to count them out loud from 1 to 10, then tap the number block, with Bibo, Bobi and Coco. Works on phone, tablet and PC, no sign-up, no ads.">
 <meta name="theme-color" content="#4e7cf6">
 <link rel="canonical" href="https://t8v5mvfywd-ux.github.io/games/count-with-coco.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Count with Coco · BloxABC">
-<meta property="og:description" content="Tap to count from 1 to 5 out loud. The game version of our Count with Coco videos.">
+<meta property="og:description" content="Tap to count from 1 to 10 out loud. The game version of our Count with Coco videos.">
 <meta property="og:image" content="https://t8v5mvfywd-ux.github.io/assets/img/og-image.jpg">
 <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
@@ -40,7 +40,7 @@
     <p>Tap each thing to count it out loud, then tap the right number block.</p>
     <p class="kr">하나씩 눌러 소리 내어 세고, 몇 개인지 숫자 블록을 눌러 보세요.</p>
     <div class="progress" aria-hidden="true">
-      <span class="count"><span id="found">0</span> / 5</span>
+      <span class="count"><span id="found">0</span> / 10</span>
       <span class="dots" id="dots"></span>
     </div>
   </div>
@@ -113,7 +113,7 @@
         <div class="cc-tray" id="ccTray" role="group" aria-label="Things to count"></div>
         <div class="cc-tally" id="ccTally" aria-live="polite" aria-label="Count so far">0</div>
       </div>
-      <div class="cc-blocks is-waiting" id="ccBlocks" role="group" aria-label="Number blocks 1 to 5"></div>
+      <div class="cc-blocks is-waiting" id="ccBlocks" role="group" aria-label="Number blocks 1 to 10"></div>
       <div class="game-next"><button class="btn btn-primary" id="ccNext" type="button" hidden>Next ▶</button></div>
     </div>
   </div>
@@ -124,18 +124,18 @@
 
   <section class="parent-note">
     <h2>For parents · 부모님께</h2>
-    <p>This is the game version of our <strong>Count with Coco</strong> videos. The first three rounds are the same as video #1: one apple, two balls, three ducks. Each tap counts one thing out loud, then your child picks the number block. A wrong block only wobbles and nobody is rushed.</p>
-    <p>영상 <strong>Count with Coco</strong> 시리즈의 게임판이에요. 1~3라운드는 영상 #1과 같은 사과 1개, 공 2개, 오리 3마리예요. 하나씩 누를 때마다 “One! Two!” 하고 세어 주니, 아이가 함께 소리 내어 세게 해 주세요. 마이크는 쓰지 않고, 이 페이지에는 광고가 없습니다.</p>
-    <p>More: <a href="../worksheets/count-with-coco.html">Count with Coco worksheet</a> · <a href="mystery-box.html">Mystery Box game</a> · <a href="https://www.youtube.com/@bloxabc_kids" rel="noopener">Count with Coco videos on YouTube</a></p>
+    <p>This is the game version of our <strong>Count with Coco</strong> videos. The rounds follow the videos in order, from one apple (video #1) up to ten presents (video #6). To start at a later round, add <code>#round-8</code> to the address. Each tap counts one thing out loud, then your child picks the number block. A wrong block only wobbles and nobody is rushed.</p>
+    <p>영상 <strong>Count with Coco</strong> 시리즈의 게임판이에요. 라운드는 영상 순서 그대로예요. 사과 1개(영상 #1)부터 선물 10개(영상 #6)까지 10라운드이고, 주소 끝에 <code>#round-8</code>을 붙이면 8라운드부터 시작해요. 하나씩 누를 때마다 “One! Two!” 하고 세어 주니, 아이가 함께 소리 내어 세게 해 주세요. 마이크는 쓰지 않고, 이 페이지에는 광고가 없습니다.</p>
+    <p>More: <a href="../worksheets/count-with-coco.html">Count with Coco worksheet</a> · <a href="../worksheets/pdf/count-1-to-10.pdf">1–10 counting worksheet (PDF)</a> · <a href="mystery-box.html">Mystery Box game</a> · <a href="https://www.youtube.com/@bloxabc_kids" rel="noopener">Count with Coco videos on YouTube</a></p>
   </section>
 </main>
 
 <div class="win" id="win" role="dialog" aria-modal="true" aria-labelledby="winTitle">
   <div class="win-card">
     <div class="win-emoji" aria-hidden="true">🔢</div>
-    <h2 id="winTitle">You counted to five!</h2>
-    <div class="win-letters">1 · 2 · 3 · 4 · 5</div>
-    <p style="color:var(--ink-soft);margin:6px 0 0;">다섯까지 모두 셌어요. 잘했어요!</p>
+    <h2 id="winTitle">You counted to ten!</h2>
+    <div class="win-letters">1 · 2 · 3 · 4 · 5 · 6 · 7 · 8 · 9 · 10</div>
+    <p style="color:var(--ink-soft);margin:6px 0 0;">열까지 모두 셌어요. 잘했어요!</p>
     <div class="win-actions">
       <button class="btn btn-primary" type="button" id="winAgain">Play again</button>
       <a class="btn btn-ghost" href="../worksheets/count-with-coco.html">Print the worksheet</a>

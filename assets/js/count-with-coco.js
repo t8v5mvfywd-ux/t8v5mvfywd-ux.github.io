@@ -1,23 +1,32 @@
 /* =========================================================
    BloxABC · Count with Coco — game logic
    Tap each thing to count it out loud, then tap the number block.
-   Rounds 1–3 are the same apple / balls / ducks as the
-   "Count with Coco #1" video. No microphone, no tracking.
+   Rounds follow the "Count with Coco" videos: #1 apple / balls /
+   ducks, #2 stars / cars, #3 cookies / bells, #4–#6 snowflakes /
+   stockings / presents (8, 9, 10). Open with #round-8 to start at
+   that round. No microphone, no tracking.
    ========================================================= */
 (function () {
   "use strict";
   var K = window.BloxKit;
   if (!K) return;
 
-  var WORDS = ["Zero", "One", "Two", "Three", "Four", "Five"];
+  var WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
   var ROUNDS = [
     { n: 1, icon: "🍎", one: "apple", many: "apple",  gloss: "사과",   actor: "Bibo" },
     { n: 2, icon: "⚽", one: "ball",  many: "balls",  gloss: "공",     actor: "Bobi" },
     { n: 3, icon: "🦆", one: "duck",  many: "ducks",  gloss: "오리",   actor: "Coco" },
     { n: 4, icon: "⭐", one: "star",  many: "stars",  gloss: "별",     actor: "Bibo" },
-    { n: 5, icon: "🚗", one: "car",   many: "cars",   gloss: "자동차", actor: "Bobi" }
+    { n: 5, icon: "🚗", one: "car",   many: "cars",   gloss: "자동차", actor: "Bobi" },
+    { n: 6, icon: "🍪", one: "cookie", many: "cookies", gloss: "쿠키", actor: "Bibo" },
+    { n: 7, icon: "🔔", one: "bell",  many: "bells",  gloss: "종",     actor: "Bobi" },
+    { n: 8, icon: "❄️", one: "snowflake", many: "snowflakes", gloss: "눈송이", actor: "Coco" },
+    { n: 9, icon: "🧦", one: "stocking", many: "stockings", gloss: "양말", actor: "Bibo" },
+    { n: 10, icon: "🎁", one: "present", many: "presents", gloss: "선물", actor: "Bobi" }
   ];
-  var BLOCK_COLORS = ["#ff6b6b", "#4e7cf6", "#ffc93c", "#35bfa0", "#9b7bf0"];
+  var MAX = ROUNDS.length;
+  var BLOCK_COLORS = ["#ff6b6b", "#4e7cf6", "#ffc93c", "#35bfa0", "#9b7bf0",
+                      "#ff8f3c", "#3cb4e6", "#f06bb5", "#7bc950", "#5a6cf0"];
 
   var $ = function (id) { return document.getElementById(id); };
   var tray = $("ccTray"), tally = $("ccTally"), blocksEl = $("ccBlocks"), nextBtn = $("ccNext");
@@ -32,9 +41,9 @@
   ROUNDS.forEach(function () { dotsEl.appendChild(document.createElement("i")); });
   var dots = dotsEl.querySelectorAll("i");
 
-  // number blocks 1–5 (built once)
+  // number blocks 1–10 (built once)
   var blocks = [];
-  for (var i = 1; i <= 5; i++) {
+  for (var i = 1; i <= MAX; i++) {
     (function (num) {
       var btn = document.createElement("button");
       btn.type = "button";
@@ -141,7 +150,7 @@
     winEl.classList.add("show");
     if (window.BloxStickers) window.BloxStickers.award("count-with-coco");
     K.chime("dingdong");
-    K.say("One, two, three, four, five! You counted them all!");
+    K.say("One, two, three, four, five, six, seven, eight, nine, ten! You counted them all!");
     K.confetti(confettiEl);
     var first = winEl.querySelector("button");
     if (first) first.focus();
@@ -164,6 +173,13 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && winEl.classList.contains("show")) reset();
   });
+
+  // #round-8 (or #8) opens that round, for links from a video's description
+  var m = /^#(?:round-)?(\d+)$/.exec(window.location.hash || "");
+  if (m) {
+    var start = parseInt(m[1], 10);
+    if (start >= 1 && start <= MAX) idx = start - 1;
+  }
 
   setRound();
 })();
