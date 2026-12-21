@@ -66,6 +66,8 @@
     counted = 0;
     var r = ROUNDS[idx];
     tray.innerHTML = "";
+    tray.classList.toggle("is-many", r.n > 5);
+    tray.parentNode.classList.toggle("is-many", r.n > 5);
     tally.textContent = "0";
     nextBtn.hidden = true;
     blocksEl.classList.add("is-waiting");
