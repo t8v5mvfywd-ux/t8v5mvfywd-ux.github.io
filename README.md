@@ -20,6 +20,7 @@ bloxabc-site/
 ├── 404.html                       # GitHub Pages용 404
 ├── robots.txt                     # 크롤링 허용 + sitemap 위치
 ├── sitemap.xml                    # 사이트맵 (도메인 치환 필요)
+├── newyear/index.html             # ★ 새해 1~10 세기 챌린지 (1/1~1/7) — 개인정보 수집 없음, PDF는 worksheets/pdf/new-year-count-to-10.pdf
 ├── blog/                         # ★ 한국어 블로그 (부모용 팁 글). 목록 index.html + 글 1편 = HTML 1개, 새 글은 목록·sitemap.xml에도 추가
 │   ├── index.html
 │   ├── how-to-choose-english-shorts.html
@@ -38,6 +39,7 @@ bloxabc-site/
 │   ├── mystery-box.html           # Mystery Box 그림자 잇기 학습지 (A4 1장)
 │   ├── count-with-coco.html       # Count with Coco 세고 동그라미 학습지 (A4 1장)
 │   ├── pdf/count-1-to-10.pdf      # 1~10 숫자 학습지 PDF (A4 2장, @bloxabc_kids 표기)
+│   ├── pdf/new-year-count-to-10.pdf # 새해 7일 챌린지표 + 상장 PDF (A4 2장)
 │   └── weekly-plan.html           # 부모용 주간 플랜: 최근 영상 7편 하루 한 편 체크표 (videos-data.js로 채움)
 └── assets/
     ├── css/
