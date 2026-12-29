@@ -2,6 +2,26 @@
    published 시각(KST)이 지난 편만 사이트에 보입니다. */
 window.BLOX_VIDEOS = [
   {
+    "id": "ep-50",
+    "series": "Mystery Box",
+    "title": "Guess the Animal for Toddlers!",
+    "badge": "Mystery Box #5",
+    "emoji": "🎁",
+    "poster": "Guess the Animal for Toddlers!",
+    "published": "2026-12-29T19:30:00+09:00",
+    "youtube": "y2e5lwWSwHs"
+  },
+  {
+    "id": "ep-49",
+    "series": "Colors",
+    "title": "Learn Colors for Toddlers!",
+    "badge": "Colors #5",
+    "emoji": "🎨",
+    "poster": "Learn Colors for Toddlers!",
+    "published": "2026-12-29T08:00:00+09:00",
+    "youtube": "A6oNbZbRXtg"
+  },
+  {
     "id": "ep-48",
     "series": "Phonics Egg",
     "title": "Winter Phonics for Toddlers!",
