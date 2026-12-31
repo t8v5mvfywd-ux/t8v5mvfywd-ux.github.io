@@ -2,6 +2,28 @@
    published 시각(KST)이 지난 편만 사이트에 보입니다. */
 window.BLOX_VIDEOS = [
   {
+    "id": "ep-54",
+    "series": "Count with Coco",
+    "title": "New Year Countdown Story for Toddlers!",
+    "badge": "Count with Coco #8",
+    "emoji": "🎆",
+    "poster": "New Year Countdown Story for Toddlers!",
+    "published": "2026-12-31T19:30:00+09:00",
+    "youtube": "N8gRTRpPWL4",
+    "tiktok": "https://www.tiktok.com/@bloxabc_kids/video/7725214396087127303"
+  },
+  {
+    "id": "ep-53",
+    "series": "Opposite Words",
+    "title": "New Year Opposites for Toddlers!",
+    "badge": "Opposite Words #12",
+    "emoji": "📅",
+    "poster": "New Year Opposites for Toddlers!",
+    "published": "2026-12-31T08:00:00+09:00",
+    "youtube": "kH98TtbBK4A",
+    "tiktok": "https://www.tiktok.com/@bloxabc_kids/video/7725202575980547380"
+  },
+  {
     "id": "ep-52",
     "series": "Count with Coco",
     "title": "Count to 10 for Toddlers!",
