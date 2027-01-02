@@ -2,6 +2,28 @@
    published 시각(KST)이 지난 편만 사이트에 보입니다. */
 window.BLOX_VIDEOS = [
   {
+    "id": "ep-58",
+    "series": "Mystery Box",
+    "title": "Guess the Animal Story for Toddlers!",
+    "badge": "Mystery Box #6",
+    "emoji": "🎁",
+    "poster": "Guess the Animal Story for Toddlers!",
+    "published": "2027-01-02T19:30:00+09:00",
+    "youtube": "ahXV33CKQhA",
+    "tiktok": "https://www.tiktok.com/@bloxabc_kids/video/7725962354399153416"
+  },
+  {
+    "id": "ep-57",
+    "series": "Coco's Silly Weekend",
+    "title": "Toddler English Words!",
+    "badge": "Coco's Weekend #7",
+    "emoji": "🫧",
+    "poster": "Toddler English Words!",
+    "published": "2027-01-02T08:00:00+09:00",
+    "youtube": "GKllGBJsAb0",
+    "tiktok": "https://www.tiktok.com/@bloxabc_kids/video/7725946045728836882"
+  },
+  {
     "id": "ep-56",
     "series": "Phonics Egg",
     "title": "New Year Phonics for Toddlers!",
